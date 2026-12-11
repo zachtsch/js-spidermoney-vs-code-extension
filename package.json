@@ -28,7 +28,7 @@
             },
             {
                 "command": "javascript--spidermonkey--run-button.tsx",
-                "title": "Run This File Using TypeScript (tsx)",
+                "title": "Run This File Using TypeScript (Node.js)",
                 "icon": "$(run)"
             },
             {
@@ -83,7 +83,7 @@
         "@typescript-eslint/parser": "^8.67.0",
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.1.0",
-        "@vscode/vsce": "^3.9.2",
+        "@vscode/vsce": "^4.1.1",
         "eslint": "^9.9.1",
         "ts-loader": "^9.6.2",
         "typescript": "^5.5.4",

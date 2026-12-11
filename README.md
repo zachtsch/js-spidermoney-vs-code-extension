@@ -1,22 +1,31 @@
 # javascript--spidermonkey--run-button README
 
-This is a simple extension that adds a play/run button to the top right of the editor window for `.js` and `.ts` files. When you click the button, the current file is run in the terminal using the `js` or `tsx` command. This is useful for running TypeScript/JavaScript files in the terminal.
+This is a simple extension that adds a play/run button to the top right of the editor window for `.js` and `.ts` files. When you click the button, the current file is run in the terminal using the `js` or `node` command. This is useful for running TypeScript/JavaScript files in the terminal.
 
 Javascript files (`.js`) files will be run using Spidermonkey.  Spidermonkey is FireFox's JavaScript engine.
 
-TypeScript files (`.ts`) are also supported and will be run using `tsx`.  You can install both TypeScript and tsx with the following command:
-
-```bash
-npm i -g typescript tsx
-```
+TypeScript files (`.ts`) are run directly using Node.js. No global npm packages are required.
 
 ## Requirements
-For TypeScript, this extension requires Node.js (which includes npm), as well as TypeScript and tsx installed globally.
+For TypeScript, Node.js must be installed and available on the path. Use Node.js 22.18 or later in the Node 22 series; Node.js 24.12 or later is recommended. Check the installed version with `node -v`.
+
+Node.js strips types but does not type-check or use `tsconfig.json`. It does not support TypeScript syntax requiring transformation, such as enums, and does not run `.tsx` files. See the [Node.js TypeScript documentation](https://nodejs.org/api/typescript.html) for details.
 
 For JavaScript, this extension requires the SpiderMonkey JavaScript engine to be installed on your system and on the path. A command 'Install and Setup Spidermonkey' is provided in the command palette to help you install SpiderMonkey.
 
 # github
 https://github.com/zachtsch/js-spidermoney-vs-code-extension
+
+## Publishing
+
+The GitHub Actions Publish workflow uses Marketplace trusted publishing, not a
+personal access token. The Marketplace policy must allow this repository and
+`.github/workflows/publish.yml`, with no environment specified.
+
+Push a `vMAJOR.MINOR.PATCH` tag on `main` matching the version in `package.json`
+to publish. The workflow can also be run manually with an existing tag. Since it
+installs dependencies from that tag, the tag must include a version of `vsce`
+that supports trusted publishing.
 
 # Install and Setup Spidermonkey
 

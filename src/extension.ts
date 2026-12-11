@@ -269,13 +269,10 @@ export function activate(context: vscode.ExtensionContext) {
             if (!terminal) {
                 terminal = vscode.window.createTerminal(`Run: ${filePath}`);
                 terminal.show();
-                //setTimeout(() => {
-                terminal!.sendText(`clear\r\ntsx "${filePath}"`);  // Assuming 'tsx' is the command for running TypeScript
-                // terminal!.sendText(`tsx "${filePath}"`);  // Assuming 'tsx' is the command for running TypeScript
-                //}, 500);  // Delay in milliseconds (adjust if needed)
+                terminal.sendText(`clear\r\nnode "${filePath}"`);
             }else{
-                terminal.show();;
-                terminal.sendText(`tsx "${filePath}"`);  // For example, if you are running *.ts files
+                terminal.show();
+                terminal.sendText(`node "${filePath}"`);
             }
         }
     });

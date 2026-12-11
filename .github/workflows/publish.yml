@@ -23,6 +23,9 @@ jobs:
     name: marketplace
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     env:
       RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
 
@@ -89,6 +92,4 @@ jobs:
           if-no-files-found: error
 
       - name: Publish to VS Code Marketplace
-        run: npm exec -- vsce publish --packagePath extension.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npm exec -- vsce publish --oidc --packagePath extension.vsix

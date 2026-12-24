@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.1.48] - 2026-12-23
+
+- Wait for new terminals to be ready before running files, helping prevent duplicate command echoes.
+
 ## [0.1.47] - 2026-12-23
 
 - Updated the Marketplace description to include TypeScript and Node.js.

@@ -216,8 +216,59 @@ if ($pathChanged) {
     return result === 'updated';
 }
 
+const terminalStartup = new WeakMap<vscode.Terminal, Promise<boolean>>();
 
+function waitForTerminalStartup(terminal: vscode.Terminal): Promise<boolean> {
+    return new Promise(resolve => {
+        let settled = false;
+        const subscriptions: vscode.Disposable[] = [];
+        const finish = (ready: boolean) => {
+            if (settled) {
+                return;
+            }
+            settled = true;
+            clearTimeout(timeout);
+            subscriptions.forEach(subscription => subscription.dispose());
+            resolve(ready);
+        };
+        const timeout = setTimeout(() => {
+            vscode.window.showWarningMessage('Could not detect when the terminal was ready. The command may appear twice.');
+            finish(true);
+        }, 3000);
 
+        subscriptions.push(vscode.window.onDidCloseTerminal(closed => {
+            if (closed === terminal) {
+                finish(false);
+            }
+        }));
+        if (typeof vscode.window.onDidChangeTerminalShellIntegration === 'function') {
+            subscriptions.push(vscode.window.onDidChangeTerminalShellIntegration(event => {
+                if (event.terminal === terminal) {
+                    finish(true);
+                }
+            }));
+        }
+        if (terminal.shellIntegration) {
+            finish(true);
+        }
+    });
+}
+
+async function runInTerminal(filePath: string, command: string): Promise<void> {
+    let terminal = vscode.window.activeTerminal;
+    if (!terminal) {
+        terminal = vscode.window.createTerminal(`Run: ${filePath}`);
+        terminalStartup.set(terminal, waitForTerminalStartup(terminal));
+    }
+
+    terminal.show();
+    const startup = terminalStartup.get(terminal);
+    if (startup && !await startup) {
+        vscode.window.showWarningMessage('The terminal closed before the file could run.');
+        return;
+    }
+    terminal.sendText(`${command} "${filePath}"`);
+}
 
 export function activate(context: vscode.ExtensionContext) {
     let disposable = vscode.commands.registerCommand('javascript--spidermonkey--run-button.run', async () => {
@@ -234,19 +285,7 @@ export function activate(context: vscode.ExtensionContext) {
             }
             await vscode.window.activeTextEditor?.document.save();
 
-            // Get the current terminal or create a new one if none exists
-            let terminal = vscode.window.activeTerminal;
-            if (!terminal) {
-                terminal = vscode.window.createTerminal(`Run: ${filePath}`);
-                terminal.show();
-                //setTimeout(() => {
-                // terminal!.sendText(`js "${filePath}"`);  // Assuming 'js' is the command for running SpiderMonkey
-                terminal!.sendText(`clear\r\njs "${filePath}"`);  // Assuming 'js' is the command for running SpiderMonkey
-                //}, 500);  // Delay in milliseconds (adjust if needed)
-            }else{
-                terminal.show();
-                terminal.sendText(`js "${filePath}"`);  // For example, if you are running *.js files
-            }
+            await runInTerminal(filePath, 'js');
         }
     });
 
@@ -264,16 +303,7 @@ export function activate(context: vscode.ExtensionContext) {
             }
             await vscode.window.activeTextEditor?.document.save();
 
-            // Get the current terminal or create a new one if none exists
-            let terminal = vscode.window.activeTerminal;
-            if (!terminal) {
-                terminal = vscode.window.createTerminal(`Run: ${filePath}`);
-                terminal.show();
-                terminal.sendText(`clear\r\nnode "${filePath}"`);
-            }else{
-                terminal.show();
-                terminal.sendText(`node "${filePath}"`);
-            }
+            await runInTerminal(filePath, 'node');
         }
     });
 

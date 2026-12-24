@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.1.49] - 2026-12-23
+
+- Use shell integration to avoid duplicate command echoes in new terminals.
+
 ## [0.1.48] - 2026-12-23
 
 - Wait for new terminals to be ready before running files, helping prevent duplicate command echoes.

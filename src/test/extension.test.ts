@@ -28,6 +28,20 @@ suite('Extension Test Suite', () => {
 		const listener = vscode.window.onDidStartTerminalShellExecution(event => {
 			commands.push({ terminal: event.terminal, command: event.execution.commandLine.value });
 		});
+		const integrations = new Map<vscode.TerminalShellIntegration, vscode.TerminalShellIntegration['executeCommand']>();
+		let shellExecutions = 0;
+		const readyListener = vscode.window.onDidChangeTerminalShellIntegration(event => {
+			const integration = event.shellIntegration;
+			if (previousTerminals.has(event.terminal) || integrations.has(integration)) {
+				return;
+			}
+			const original = integration.executeCommand;
+			integrations.set(integration, original);
+			integration.executeCommand = (commandLine: string, args?: string[]): vscode.TerminalShellExecution => {
+				shellExecutions++;
+				return Reflect.apply(original, integration, args === undefined ? [commandLine] : [commandLine, args]);
+			};
+		});
 
 		try {
 			fs.writeFileSync(filePath, `const message: string = 'ran\\n';\nrequire('node:fs').appendFileSync(${JSON.stringify(outputPath)}, message);\n`);
@@ -57,9 +71,16 @@ suite('Extension Test Suite', () => {
 					commands.filter(event => event.terminal === runTerminal).map(event => event.command),
 					[`node "${filePath}"`, `node "${filePath}"`]
 				);
+				if (!previousActiveTerminal) {
+					assert.strictEqual(shellExecutions, 1, 'A new terminal should use shell integration once');
+				}
 			}
 		} finally {
 			listener.dispose();
+			readyListener.dispose();
+			for (const [integration, original] of integrations) {
+				integration.executeCommand = original;
+			}
 			for (const terminal of vscode.window.terminals) {
 				if (!previousTerminals.has(terminal)) {
 					terminal.dispose();

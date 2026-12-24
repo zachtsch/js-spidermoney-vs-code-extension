@@ -78,6 +78,9 @@ jobs:
       - name: Compile tests
         run: npm run compile-tests
 
+      - name: Build production extension
+        run: npm run package
+
       - name: Run extension tests
         run: xvfb-run -a npm exec -- vscode-test
 

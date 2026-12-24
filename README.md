@@ -13,7 +13,7 @@ Node.js strips types but does not type-check or use `tsconfig.json`. It does not
 
 For JavaScript, this extension requires the SpiderMonkey JavaScript engine to be installed on your system and on the path. A command 'Install and Setup Spidermonkey' is provided in the command palette to help you install SpiderMonkey.
 
-When opening a new terminal, the extension waits for VS Code shell integration before running the file. If shell integration is unavailable, it warns and runs the command after a short wait; the command may then appear twice.
+When opening a new terminal, the extension uses VS Code shell integration to run the file. If shell integration is unavailable, it warns and runs the command after a short wait; the command may then appear twice.
 
 # github
 https://github.com/zachtsch/js-spidermoney-vs-code-extension

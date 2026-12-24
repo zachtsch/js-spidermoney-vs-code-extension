@@ -256,8 +256,10 @@ function waitForTerminalStartup(terminal: vscode.Terminal): Promise<boolean> {
 
 async function runInTerminal(filePath: string, command: string): Promise<void> {
     let terminal = vscode.window.activeTerminal;
+    let created = false;
     if (!terminal) {
         terminal = vscode.window.createTerminal(`Run: ${filePath}`);
+        created = true;
         terminalStartup.set(terminal, waitForTerminalStartup(terminal));
     }
 
@@ -267,7 +269,13 @@ async function runInTerminal(filePath: string, command: string): Promise<void> {
         vscode.window.showWarningMessage('The terminal closed before the file could run.');
         return;
     }
-    terminal.sendText(`${command} "${filePath}"`);
+    const commandLine = `${command} "${filePath}"`;
+    if (created && terminal.shellIntegration) {
+        // executeCommand may interrupt an existing command, so only use it in a new terminal.
+        terminal.shellIntegration.executeCommand(commandLine);
+    } else {
+        terminal.sendText(commandLine);
+    }
 }
 
 export function activate(context: vscode.ExtensionContext) {

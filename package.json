@@ -3,7 +3,7 @@
     "displayName": "JavaScript (SpiderMonkey) Run Button",
     "description": "Adds a run button for JavaScript using SpiderMonkey and TypeScript using Node.js. Includes a command to install and set up SpiderMonkey on Windows and macOS.",
     "icon": "./images/VS_Code_Extension_Icon_128x128.png",
-    "version": "0.1.48",
+    "version": "0.1.49",
     "publisher": "EasierTeaching",
     "engines": {
         "vscode": "^1.91.0"

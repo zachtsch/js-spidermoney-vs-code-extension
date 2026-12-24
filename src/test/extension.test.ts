@@ -24,6 +24,10 @@ suite('Extension Test Suite', () => {
 		const previousTerminals = new Set(vscode.window.terminals);
 		const previousActiveTerminal = vscode.window.activeTerminal;
 		let runTerminal: vscode.Terminal | undefined;
+		const commands: { terminal: vscode.Terminal; command: string }[] = [];
+		const listener = vscode.window.onDidStartTerminalShellExecution(event => {
+			commands.push({ terminal: event.terminal, command: event.execution.commandLine.value });
+		});
 
 		try {
 			fs.writeFileSync(filePath, `const message: string = 'ran\\n';\nrequire('node:fs').appendFileSync(${JSON.stringify(outputPath)}, message);\n`);
@@ -48,7 +52,14 @@ suite('Extension Test Suite', () => {
 					assert.strictEqual(vscode.window.activeTerminal, runTerminal);
 				}
 			}
+			if (runTerminal?.shellIntegration) {
+				assert.deepStrictEqual(
+					commands.filter(event => event.terminal === runTerminal).map(event => event.command),
+					[`node "${filePath}"`, `node "${filePath}"`]
+				);
+			}
 		} finally {
+			listener.dispose();
 			for (const terminal of vscode.window.terminals) {
 				if (!previousTerminals.has(terminal)) {
 					terminal.dispose();

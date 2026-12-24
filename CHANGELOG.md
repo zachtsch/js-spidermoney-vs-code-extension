@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.1.50] - 2026-12-23
+
+- Move publishing instructions from the README to contributor documentation.
+
 ## [0.1.49] - 2026-12-23
 
 - Use shell integration to avoid duplicate command echoes in new terminals.

@@ -18,17 +18,6 @@ When opening a new terminal, the extension uses VS Code shell integration to run
 # github
 https://github.com/zachtsch/js-spidermoney-vs-code-extension
 
-## Publishing
-
-The GitHub Actions Publish workflow uses Marketplace trusted publishing, not a
-personal access token. The Marketplace policy must allow this repository and
-`.github/workflows/publish.yml`, with no environment specified.
-
-Push a `vMAJOR.MINOR.PATCH` tag on `main` matching the version in `package.json`
-to publish. The workflow can also be run manually with an existing tag. Since it
-installs dependencies from that tag, the tag must include a version of `vsce`
-that supports trusted publishing.
-
 # Install and Setup Spidermonkey
 
 This command will install SpiderMonkey on your system and add it to your path.  It behaves differently depending on your operating system.

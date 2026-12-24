@@ -6,6 +6,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.1.46] - 2026-12-23
+
 - Run TypeScript files with Node.js instead of requiring a global `tsx` installation.
 - Switched Marketplace publishing from a personal access token to GitHub Actions trusted publishing.
 

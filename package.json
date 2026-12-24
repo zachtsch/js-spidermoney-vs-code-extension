@@ -3,7 +3,7 @@
     "displayName": "JavaScript (SpiderMonkey) Run Button",
     "description": "Adds a run button to the top right of a .js editor.  This is similar to, but more basic, then the python extension's run button.  Also added a command palette command: Install and Setup Spidermonkey.  This install Homebrew on Macs",
     "icon": "./images/VS_Code_Extension_Icon_128x128.png",
-    "version": "0.1.45",
+    "version": "0.1.46",
     "publisher": "EasierTeaching",
     "engines": {
         "vscode": "^1.91.0"
@@ -28,7 +28,7 @@
             },
             {
                 "command": "javascript--spidermonkey--run-button.tsx",
-                "title": "Run This File Using TypeScript (tsx)",
+                "title": "Run This File Using TypeScript (Node.js)",
                 "icon": "$(run)"
             },
             {
@@ -83,7 +83,7 @@
         "@typescript-eslint/parser": "^8.67.0",
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.1.0",
-        "@vscode/vsce": "^3.9.2",
+        "@vscode/vsce": "^4.1.1",
         "eslint": "^9.9.1",
         "ts-loader": "^9.6.2",
         "typescript": "^5.5.4",

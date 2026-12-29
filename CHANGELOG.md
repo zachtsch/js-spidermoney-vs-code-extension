@@ -6,6 +6,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+- Update dependencies to address security advisories.
+
 ## [0.1.50] - 2026-12-23
 
 - Move publishing instructions from the README to contributor documentation.

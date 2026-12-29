@@ -81,7 +81,7 @@
         "@types/vscode": "^1.91.0",
         "@typescript-eslint/eslint-plugin": "^8.67.0",
         "@typescript-eslint/parser": "^8.67.0",
-        "@vscode/test-cli": "^0.0.15",
+        "@vscode/test-cli": "^0.0.16",
         "@vscode/test-electron": "^3.1.0",
         "@vscode/vsce": "^4.1.1",
         "eslint": "^9.9.1",
@@ -93,10 +93,23 @@
     "dependencies": {
         "adm-zip": "^0.6.1",
         "fs-extra": "^11.4.0",
-        "minimatch": "^10.2.4",
+        "minimatch": "^11.0.30",
         "serialize-javascript": "^7.0.4"
     },
     "overrides": {
+        "glob": "^14.0.6",
+        "@vscode/test-cli": {
+            "minimatch": "$minimatch"
+        },
+        "@vscode/vsce": {
+            "minimatch": "$minimatch"
+        },
+        "mocha": {
+            "minimatch": "$minimatch"
+        },
+        "test-exclude": {
+            "minimatch": "$minimatch"
+        },
         "serialize-javascript": "^7.0.4"
     }
 }
